@@ -52,6 +52,104 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
 #creditsSidebar{width:280px;height:100vh;position:fixed;top:0;right:-280px;background:linear-gradient(180deg, rgba(8,12,28,0.95), rgba(6,8,18,0.95));backdrop-filter:blur(6px);padding:18px;border-left:1px solid rgba(108,224,255,0.06);transition:right .35s ease;z-index:60;}
 .score-board{font-size:13px;color:var(--muted);margin-top:8px}
 @media (max-width:900px){#sidebar{width:260px}#logoBig h1{font-size:44px}}
+
+  /* ========== MOBILE FIXES (≤600px) ========== */
+@media (max-width: 600px) {
+
+  body {
+    overflow: hidden;
+    height: 100dvh; /* fixes mobile viewport bug */
+  }
+
+  /* Sidebar fully mobile width */
+  #sidebar {
+    width: 85%;
+    left: -85%;
+    padding: 14px;
+  }
+  #sidebar.open {
+    left: 0;
+  }
+
+  /* Main layout */
+  #center {
+    padding: 14px 16px 120px 16px;
+  }
+
+  /* Reduce logo */
+  #logoBig h1 {
+    font-size: 36px;
+  }
+  #logoBig p {
+    font-size: 14px;
+  }
+
+  /* Chatbox resizes to viewport */
+  #chatbox {
+    min-height: 300px;
+    max-height: 50dvh;
+    padding: 14px;
+  }
+
+  /* Messages fit small screens */
+  .msg {
+    max-width: 90%;
+    font-size: 14px;
+    padding: 10px;
+    margin: 8px;
+  }
+
+  /* Input bar pinned to bottom */
+  #inputBar {
+    width: 94%;
+    bottom: 10px;
+    gap: 8px;
+  }
+  #userInput {
+    padding: 10px;
+    font-size: 15px;
+  }
+  #btnSend {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* Small header icon */
+  #logoSmall {
+    font-size: 16px;
+  }
+
+  /* Buttons */
+  .sidebar-btn,
+  .smallBtn {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  /* Recommended chips */
+  .rec {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  /* Quiz modal width */
+  #testModal > div {
+    width: 92%;
+    max-width: none;
+  }
+
+  /* Credits panel smaller */
+  #creditsSidebar {
+    width: 80%;
+    right: -80%;
+  }
+
+  /* Make iframe (google fallback) scale */
+  iframe {
+    height: 280px !important;
+  }
+}
+
 </style>
 </head>
 <body>
